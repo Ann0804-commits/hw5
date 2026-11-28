@@ -107,12 +107,7 @@ public:
   SharedPtr() = default;
   explicit SharedPtr(T* ptr) {
     if (ptr != nullptr) {
-      try {
-        block_ = new ControlBlock{ptr, 1};
-      } catch (...) {
-        delete ptr;
-        throw;
-      }
+      block_ = new ControlBlock{ptr, 1};
     }
   }
 
