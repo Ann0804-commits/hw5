@@ -89,22 +89,15 @@ public:
   }
 
   bool operator<(const Dynarray& other) const{
-  if (empty() || other.empty()){
-    return empty() && !other.empty();
-  }
-  return std::lexicographical_compare(
-      data_, data_ + size_,
-      other.data_, other.data_ + other.size_);
+    return std::lexicographical_compare(
+        data_, data_ + size_,
+        other.data_, other.data_ + other.size_);
   }
 
   bool operator==(const Dynarray& other) const{
-  if (size_ != other.size_){
-    return false;
-  }
-  if (empty()){
-    return true;
-  }
-  return std::equal(data_, data_ + size_, other.data_);
+    return std::equal(
+        data_, data_ + size_,
+        other.data_, other.data_ + other.size_);
   }
 
   bool operator<=(const Dynarray& other) const{
